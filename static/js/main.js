@@ -1,0 +1,13 @@
+const menuButton = document.getElementById('menu-button');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+
+menuButton.addEventListener('click', function () {
+    sidebar.classList.toggle('-translate-x-full');
+    overlay.classList.toggle('hidden');
+});
+
+overlay.addEventListener('click', function () {
+    sidebar.classList.add('-translate-x-full');
+    overlay.classList.add('hidden');
+});
