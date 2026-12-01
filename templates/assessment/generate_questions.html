@@ -1,0 +1,145 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Generate AI Questions{% endblock %}
+
+{% block content %}
+<div class="p-6 md:p-8 max-w-4xl mx-auto">
+
+    <div class="mb-8">
+
+        <a href="{% url 'question_list' assessment.id %}"
+           class="inline-flex items-center text-sm font-medium text-teal-700 hover:text-teal-900">
+            ← Back to Questions
+        </a>
+
+        <p class="text-sm font-semibold text-teal-600 mt-6 mb-2">
+            AI ASSESSMENT GENERATOR
+        </p>
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">
+            Generate Questions with AI
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+            Create assessment questions automatically from your learning material.
+        </p>
+
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mb-5 p-4 rounded-xl text-sm font-medium
+                {% if message.tags == 'error' %}
+                    bg-red-50 text-red-700 border border-red-200
+                {% else %}
+                    bg-teal-50 text-teal-700 border border-teal-200
+                {% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+
+        <div class="bg-slate-900 p-6 md:p-7">
+            <p class="text-teal-300 text-sm font-semibold mb-2">
+                CURRENT ASSESSMENT
+            </p>
+
+            <h2 class="text-xl font-semibold text-white">
+                {{ assessment.title }}
+            </h2>
+
+            <p class="text-slate-300 text-sm mt-2">
+                Upload a PDF to generate multiple-choice questions.
+            </p>
+        </div>
+
+        <div class="p-6 md:p-8">
+
+            <form method="POST" enctype="multipart/form-data" class="space-y-7">
+
+                {% csrf_token %}
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 mb-3">
+                        Upload Learning Material
+                    </label>
+
+                    <div class="border-2 border-dashed border-slate-300 rounded-xl p-5 md:p-6 bg-slate-50">
+
+                        {{ form.pdf_file }}
+
+                        <p class="text-xs text-slate-500 mt-3">
+                            Supported format: PDF · Maximum size: 10 MB
+                        </p>
+
+                        {% if form.pdf_file.errors %}
+                            <div class="text-sm text-red-600 mt-2">
+                                {{ form.pdf_file.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 mb-3">
+                        Number of Questions
+                    </label>
+
+                    {{ form.number_of_questions }}
+
+                    {% if form.number_of_questions.errors %}
+                        <div class="text-sm text-red-600 mt-2">
+                            {{ form.number_of_questions.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="flex gap-3 items-start bg-amber-50 border border-amber-200 rounded-xl p-4">
+
+                    <span class="text-xl">!</span>
+
+                    <div>
+                        <p class="text-sm font-semibold text-amber-900">
+                            Admin Review Required
+                        </p>
+
+                        <p class="text-sm text-amber-800 mt-1">
+                            Generated questions will remain pending until you review and approve them.
+                        </p>
+                    </div>
+
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="text-sm text-red-600">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+
+                    <button type="submit"
+                            class="flex-1 bg-teal-700 text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-teal-800 transition shadow-sm">
+                        ✨ Generate Questions
+                    </button>
+
+                    <a href="{% url 'question_list' assessment.id %}"
+                       class="flex-1 text-center border border-slate-300 text-slate-700 font-semibold px-6 py-3.5 rounded-xl hover:bg-slate-50 transition">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

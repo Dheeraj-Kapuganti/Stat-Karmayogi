@@ -1,3 +1,4 @@
+
 {% load static %}
 <!doctype html>
 <html lang="en">
@@ -12,17 +13,21 @@
 
   <body class="bg-slate-50 text-slate-800">
     <div class="flex min-h-screen">
+
       <!-- Sidebar -->
       <aside
         id="sidebar"
         class="fixed inset-y-0 left-0 z-50 w-64 bg-[#142B45] text-white flex flex-col transform -translate-x-full transition-transform duration-300 lg:translate-x-0 lg:static lg:flex-shrink-0"
       >
+
         <div class="px-6 py-6 border-b border-white/10">
           <h1 class="text-xl font-bold">StatKarmayogi</h1>
           <p class="text-xs text-slate-400 mt-1">AI Learning Platform</p>
         </div>
 
         <nav class="flex-1 px-4 py-6 space-y-2">
+
+          <!-- Dashboard -->
           <a
             href="/"
             class="flex items-center gap-3 px-4 py-3 rounded-lg bg-teal-600 text-white"
@@ -31,62 +36,100 @@
             Dashboard
           </a>
 
+          <!-- Common Navigation -->
           <a
             href="{% url 'material_list' %}"
-            class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10"
+            class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition"
           >
             <span>▤</span>
             Learning Materials
           </a>
+
           <a
             href="{% url 'learner_subject_list' %}"
-            class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10"
+            class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition"
           >
             <span>▣</span>
             Explore Subjects
           </a>
 
-          {% if request.user.role == 'admin' %}
-          <a
-            href="{% url 'subject_list' %}"
-            class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10"
-          >
-            <span>▣</span>
-            Manage Subjects
-          </a>
+          <!-- Admin Navigation -->
+          {% if request.user.is_authenticated and request.user.role == 'admin' %}
+
+            <div class="pt-5 pb-2 px-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Administration
+              </p>
+            </div>
+
+            <a
+              href="{% url 'subject_list' %}"
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition"
+            >
+              <span>▣</span>
+              Manage Subjects
+            </a>
+
+            <a
+              href="{% url 'create_assessment' %}"
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition"
+            >
+              <span>＋</span>
+              Create Assessment
+            </a>
+
+            <a
+              href="{% url 'assessment_list' %}"
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition"
+            >
+              <span>▣</span>
+              Assessments
+            </a>
+
           {% endif %}
 
-          <a
-            href="#"
-            class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10"
-          >
-            <span>▣</span>
-            Assessments
-          </a>
+          <!-- Learner Navigation -->
+          {% if request.user.is_authenticated and request.user.role == 'learner' %}
+
+            <div class="pt-5 pb-2 px-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                My Learning
+              </p>
+            </div>
+
+            <a
+              href="{% url 'learner_assessment_list' %}"
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition"
+            >
+              <span>▣</span>
+              Available Assessments
+            </a>
+
+            <a
+              href="{% url 'my_attempts' %}"
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition"
+            >
+              <span>◷</span>
+              My Assessment History
+            </a>
+
+          {% endif %}
+
+          <!-- Future Features -->
+          <div class="pt-5 pb-2 px-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              More Features
+            </p>
+          </div>
 
           <a
-            href="#"
+            href="{% url 'study_plan' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10"
           >
             <span>◈</span>
             Study Plans
           </a>
 
-          <a
-            href="#"
-            class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10"
-          >
-            <span>◎</span>
-            Recommendations
-          </a>
-
-          <a
-            href="#"
-            class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-white/10"
-          >
-            <span>▥</span>
-            My Progress
-          </a>
         </nav>
 
         <div class="px-6 py-5 border-t border-white/10">
@@ -95,6 +138,7 @@
             Learning & Competency Analysis
           </p>
         </div>
+
       </aside>
 
       <!-- Sidebar Overlay -->
@@ -105,11 +149,14 @@
 
       <!-- Main Content -->
       <main class="flex-1 min-w-0">
+
         <!-- Top Navbar -->
         <header
           class="h-20 bg-white border-b border-slate-200 px-4 md:px-8 flex items-center justify-between"
         >
+
           <div class="flex items-center gap-4">
+
             <button
               id="menu-button"
               class="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 hover:text-teal-600 transition"
@@ -131,15 +178,20 @@
             </button>
 
             <div>
-              <h2 class="text-lg font-semibold text-slate-800">Dashboard</h2>
+              <h2 class="text-lg font-semibold text-slate-800">
+                Dashboard
+              </h2>
+
               <p class="text-sm text-slate-500 hidden sm:block">
                 Welcome back to StatKarmayogi AI
               </p>
             </div>
+
           </div>
 
           <!-- User Profile -->
           <div class="flex items-center gap-3 border-l pl-4 border-slate-200">
+
             <div
               class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-semibold"
             >
@@ -147,6 +199,7 @@
             </div>
 
             <div class="hidden sm:block">
+
               <p class="text-sm font-semibold text-slate-800">
                 {{ request.user.username }}
               </p>
@@ -157,6 +210,7 @@
 
               <form method="POST" action="{% url 'logout' %}">
                 {% csrf_token %}
+
                 <button
                   type="submit"
                   class="text-xs text-red-600 hover:text-red-700"
@@ -164,16 +218,22 @@
                   Logout
                 </button>
               </form>
+
             </div>
+
           </div>
+
         </header>
 
         <!-- Page Content -->
         {% block content %}{% endblock %}
+
       </main>
+
     </div>
 
     <!-- JavaScript -->
     <script src="{% static 'js/main.js' %}"></script>
+
   </body>
 </html>

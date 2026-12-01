@@ -1,0 +1,85 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Assessment History{% endblock %}
+
+{% block content %}
+<div class="p-6 md:p-8 max-w-6xl mx-auto">
+
+    <div class="mb-8">
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">
+            My Assessment History
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+            Review your previous assessment attempts and scores.
+        </p>
+    </div>
+
+    <div class="space-y-4">
+
+        {% for attempt in attempts %}
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 md:p-6 shadow-sm">
+
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+
+                    <div>
+                        <h2 class="font-semibold text-slate-900 text-lg">
+                            {{ attempt.assessment.title }}
+                        </h2>
+
+                        <p class="text-sm text-slate-500 mt-2">
+                            Completed: {{ attempt.submitted_at|date:"d M Y, h:i A" }}
+                        </p>
+
+                        <p class="text-sm text-slate-500 mt-1">
+                            {{ attempt.correct_answers }} / {{ attempt.total_questions }} correct
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-teal-700">
+                                {{ attempt.percentage }}%
+                            </p>
+                            <p class="text-xs text-slate-500">
+                                Score
+                            </p>
+                        </div>
+
+                        <a href="{% url 'assessment_result' attempt.id %}"
+                           class="bg-slate-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-slate-900">
+                            View Result
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center">
+                <h2 class="text-lg font-semibold text-slate-800">
+                    No Completed Assessments
+                </h2>
+
+                <p class="text-slate-500 mt-2">
+                    Your assessment history will appear here after you complete an assessment.
+                </p>
+
+                <a href="{% url 'learner_assessment_list' %}"
+                   class="inline-block mt-5 bg-teal-700 text-white px-5 py-3 rounded-xl font-semibold hover:bg-teal-800">
+                    Explore Assessments
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}

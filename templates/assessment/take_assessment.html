@@ -1,0 +1,97 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Attempt Assessment{% endblock %}
+
+{% block content %}
+<div class="p-6 md:p-8 max-w-4xl mx-auto">
+
+    <div class="mb-8">
+        <p class="text-sm font-semibold text-teal-600 mb-2">
+            ASSESSMENT IN PROGRESS
+        </p>
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">
+            {{ assessment.title }}
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+            Select one answer for each question and submit when finished.
+        </p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="space-y-6">
+
+            {% for question in questions %}
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 md:p-7 shadow-sm">
+
+                    <div class="flex items-start gap-3 mb-5">
+                        <span class="bg-teal-50 text-teal-700 font-bold text-sm px-3 py-2 rounded-lg">
+                            Q{{ forloop.counter }}
+                        </span>
+
+                        <h2 class="font-semibold text-slate-900 leading-relaxed">
+                            {{ question.question_text }}
+                        </h2>
+                    </div>
+
+                    <div class="space-y-3">
+
+                        <label class="flex items-start gap-3 border border-slate-200 rounded-xl p-4 cursor-pointer hover:bg-teal-50 hover:border-teal-300 transition">
+                            <input type="radio" name="question_{{ question.id }}" value="A" class="mt-1 accent-teal-700">
+                            <span class="text-sm text-slate-700">
+                                <strong>A.</strong> {{ question.option_a }}
+                            </span>
+                        </label>
+
+                        <label class="flex items-start gap-3 border border-slate-200 rounded-xl p-4 cursor-pointer hover:bg-teal-50 hover:border-teal-300 transition">
+                            <input type="radio" name="question_{{ question.id }}" value="B" class="mt-1 accent-teal-700">
+                            <span class="text-sm text-slate-700">
+                                <strong>B.</strong> {{ question.option_b }}
+                            </span>
+                        </label>
+
+                        <label class="flex items-start gap-3 border border-slate-200 rounded-xl p-4 cursor-pointer hover:bg-teal-50 hover:border-teal-300 transition">
+                            <input type="radio" name="question_{{ question.id }}" value="C" class="mt-1 accent-teal-700">
+                            <span class="text-sm text-slate-700">
+                                <strong>C.</strong> {{ question.option_c }}
+                            </span>
+                        </label>
+
+                        <label class="flex items-start gap-3 border border-slate-200 rounded-xl p-4 cursor-pointer hover:bg-teal-50 hover:border-teal-300 transition">
+                            <input type="radio" name="question_{{ question.id }}" value="D" class="mt-1 accent-teal-700">
+                            <span class="text-sm text-slate-700">
+                                <strong>D.</strong> {{ question.option_d }}
+                            </span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="mt-8 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+            <p class="text-sm text-slate-500">
+                Questions: {{ questions|length }} · Check your answers before submitting.
+            </p>
+
+            <button type="submit"
+                    onclick="return confirm('Are you sure you want to submit this assessment? You cannot change your answers afterwards.');"
+                    style="background-color: #0f766e; color: white; padding: 12px 24px; border-radius: 10px; font-weight: 600; border: none; cursor: pointer; width: 100%;">
+                Submit Assessment
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

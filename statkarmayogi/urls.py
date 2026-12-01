@@ -9,6 +9,8 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('accounts/', include('accounts.urls')),
     path('learning/', include('learning.urls')),
+    path('assessment/', include('assessment.urls')),
+    path('recommendations/', include('recommendations.urls')),
 ]
 
 if settings.DEBUG:

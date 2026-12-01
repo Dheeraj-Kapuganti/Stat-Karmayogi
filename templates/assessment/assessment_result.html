@@ -1,0 +1,130 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Assessment Result{% endblock %}
+
+{% block content %}
+<div class="p-6 md:p-8 max-w-5xl mx-auto">
+
+    <div class="text-center mb-8">
+        <p class="text-sm font-semibold text-teal-600 mb-2">
+            ASSESSMENT COMPLETED
+        </p>
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">
+            Your Assessment Result
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+            {{ attempt.assessment.title }}
+        </p>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm mb-8">
+
+        <div class="text-center">
+            <p class="text-sm font-medium text-slate-500">
+                Your Score
+            </p>
+
+            <h2 class="text-5xl font-bold text-teal-700 mt-3">
+                {{ attempt.percentage }}%
+            </h2>
+
+            <p class="text-slate-500 mt-3">
+                {{ attempt.correct_answers }} correct out of {{ attempt.total_questions }} questions
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mt-8">
+
+            <div class="bg-green-50 rounded-xl p-5 text-center">
+                <p class="text-sm text-green-700">Correct Answers</p>
+                <p class="text-2xl font-bold text-green-800 mt-2">
+                    {{ attempt.correct_answers }}
+                </p>
+            </div>
+
+            <div class="bg-red-50 rounded-xl p-5 text-center">
+                <p class="text-sm text-red-700">Incorrect / Unanswered</p>
+                <p class="text-2xl font-bold text-red-800 mt-2">
+                    {{ attempt.total_questions|add:"-"|add:attempt.correct_answers }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2 class="text-xl font-bold text-slate-900 mb-5">
+        Answer Review
+    </h2>
+
+    <div class="space-y-5">
+
+        {% for answer in answers %}
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 md:p-6">
+
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-3">
+
+                    <h3 class="font-semibold text-slate-900">
+                        Q{{ forloop.counter }}. {{ answer.question.question_text }}
+                    </h3>
+
+                    {% if answer.is_correct %}
+                        <span class="text-xs font-semibold bg-green-50 text-green-700 px-3 py-1.5 rounded-full self-start">
+                            Correct
+                        </span>
+                    {% else %}
+                        <span class="text-xs font-semibold bg-red-50 text-red-700 px-3 py-1.5 rounded-full self-start">
+                            Incorrect
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <div class="mt-4 space-y-2 text-sm text-slate-600">
+
+                    <p>
+                        Your Answer:
+                        <strong>
+                            {% if answer.selected_answer %}
+                                {{ answer.selected_answer }}
+                            {% else %}
+                                Not Answered
+                            {% endif %}
+                        </strong>
+                    </p>
+
+                    <p>
+                        Correct Answer:
+                        <strong class="text-teal-700">
+                            {{ answer.question.correct_answer }}
+                        </strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="flex flex-wrap gap-3 mt-8">
+
+        <a href="{% url 'learner_assessment_list' %}"
+           class="bg-teal-700 text-white font-semibold px-5 py-3 rounded-xl hover:bg-teal-800">
+            Explore More Assessments
+        </a>
+
+        <a href="{% url 'my_attempts' %}"
+           class="border border-slate-300 text-slate-700 font-semibold px-5 py-3 rounded-xl hover:bg-slate-50">
+            My Assessment History
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}
