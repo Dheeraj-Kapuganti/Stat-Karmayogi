@@ -1,0 +1,53 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Topic{% endblock %}
+
+{% block content %}
+<div class="p-6 md:p-8 max-w-3xl">
+    <h1 class="text-2xl font-bold text-slate-800">
+        Create Topic
+    </h1>
+
+    <p class="text-sm text-slate-500 mt-2">
+        Add a topic under an existing subject.
+    </p>
+
+    <div class="bg-white rounded-xl border border-slate-200 p-6 mt-6">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-5">
+                <label class="block text-sm font-medium mb-2">
+                    Select Subject
+                </label>
+                {{ form.subject }}
+                {{ form.subject.errors }}
+            </div>
+
+            <div class="mb-5">
+                <label class="block text-sm font-medium mb-2">
+                    Topic Name
+                </label>
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+
+            <div class="mb-5">
+                <label class="block text-sm font-medium mb-2">
+                    Description
+                </label>
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+            <button
+                type="submit"
+                class="px-5 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700"
+            >
+                Create Topic
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Explore Subjects{% endblock %}
+
+{% block content %}
+<div class="p-6 md:p-8">
+
+    <div class="mb-8">
+        <h1 class="text-2xl font-bold text-slate-800">
+            Explore Subjects
+        </h1>
+        <p class="text-sm text-slate-500 mt-2">
+            Choose a subject and explore its available learning topics.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {% for subject in subjects %}
+            <div class="bg-white rounded-xl border border-slate-200 p-6">
+                <h2 class="text-lg font-semibold text-slate-800">
+                    {{ subject.name }}
+                </h2>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    {{ subject.description }}
+                </p>
+
+                <div class="mt-5">
+                    <h3 class="text-sm font-semibold text-slate-700 mb-3">
+                        Available Topics
+                    </h3>
+
+                    {% for topic in subject.topics.all %}
+                        <div class="p-3 mb-2 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-800">
+                                {{ topic.name }}
+                            </p>
+                            <p class="text-xs text-slate-500 mt-1">
+                                {{ topic.description }}
+                            </p>
+                        </div>
+                    {% empty %}
+                        <p class="text-sm text-slate-400">
+                            No topics available yet.
+                        </p>
+                    {% endfor %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-span-full bg-white rounded-xl border border-slate-200 p-10 text-center">
+                <p class="text-slate-500">
+                    No learning subjects are available yet.
+                </p>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

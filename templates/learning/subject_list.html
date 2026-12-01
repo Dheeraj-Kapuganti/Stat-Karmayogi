@@ -1,0 +1,127 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Manage Subjects{% endblock %}
+
+{% block content %}
+<div class="p-6 md:p-8">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-800">
+                Manage Subjects
+            </h1>
+            <p class="text-sm text-slate-500 mt-1">
+                Manage subjects and their learning topics.
+            </p>
+        </div>
+
+        <div class="flex gap-3">
+            <a
+                href="{% url 'create_topic' %}"
+                class="px-4 py-2 border border-teal-600 text-teal-600 rounded-lg hover:bg-teal-50"
+            >
+                Add Topic
+            </a>
+
+            <a
+                href="{% url 'create_subject' %}"
+                class="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700"
+            >
+                Add Subject
+            </a>
+        </div>
+    </div>
+
+    <div class="space-y-5">
+        {% for subject in subjects %}
+            <div class="bg-white rounded-xl border border-slate-200 p-6">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-semibold text-slate-800">
+                        {{ subject.name }}
+                    </h2>
+
+                    <div class="flex items-center gap-4">
+                        <a
+                            href="{% url 'edit_subject' subject.id %}"
+                            class="text-sm text-teal-600 hover:text-teal-700"
+                        >
+                            Edit
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{% url 'delete_subject' subject.id %}"
+                            onsubmit="return confirm('Are you sure you want to delete this subject and all its topics?');"
+                        >
+                            {% csrf_token %}
+                            <button
+                                type="submit"
+                                class="text-sm text-red-600 hover:text-red-700"
+                            >
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    {{ subject.description }}
+                </p>
+
+                <div class="mt-5">
+                    <h3 class="text-sm font-semibold text-slate-700 mb-3">
+                        Topics
+                    </h3>
+
+                    {% for topic in subject.topics.all %}
+                        <div class="p-3 mb-2 bg-slate-50 rounded-lg flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-800">
+                                    {{ topic.name }}
+                                </p>
+
+                                <p class="text-xs text-slate-500 mt-1">
+                                    {{ topic.description }}
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <a
+                                    href="{% url 'edit_topic' topic.id %}"
+                                    class="text-sm text-teal-600 hover:text-teal-700"
+                                >
+                                    Edit
+                                </a>
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'delete_topic' topic.id %}"
+                                    onsubmit="return confirm('Are you sure you want to delete this topic?');"
+                                >
+                                    {% csrf_token %}
+                                    <button
+                                        type="submit"
+                                        class="text-sm text-red-600 hover:text-red-700"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="text-sm text-slate-400">
+                            No topics added yet.
+                        </p>
+                    {% endfor %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="bg-white rounded-xl border border-slate-200 p-10 text-center">
+                <p class="text-slate-500">
+                    No subjects have been created yet.
+                </p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

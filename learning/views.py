@@ -5,6 +5,10 @@ from pypdf import PdfReader
 from docx import Document
 from .forms import LearningMaterialForm
 from .models import LearningMaterial
+from .models import Subject, Topic
+from .forms import SubjectForm, TopicForm
+from django.contrib.auth.decorators import user_passes_test
+
 
 def extract_text(material):
     extension = material.file.name.split('.')[-1].lower()
@@ -70,3 +74,117 @@ def delete_material(request, material_id):
         material.delete()
 
     return redirect('material_list')
+
+
+@login_required
+@user_passes_test(lambda user: user.is_authenticated and user.role == 'admin')
+def create_subject(request):
+    if request.method == 'POST':
+        form = SubjectForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('subject_list')
+    else:
+        form = SubjectForm()
+
+    return render(request, 'learning/subject_form.html', {
+        'form': form
+    })
+
+@login_required
+@user_passes_test(lambda user: user.is_authenticated and user.role == 'admin')
+def edit_subject(request, subject_id):
+    subject = get_object_or_404(Subject, id=subject_id)
+
+    if request.method == 'POST':
+        form = SubjectForm(request.POST, instance=subject)
+
+        if form.is_valid():
+            form.save()
+            return redirect('subject_list')
+    else:
+        form = SubjectForm(instance=subject)
+
+    return render(request, 'learning/subject_form.html', {
+        'form': form,
+        'edit_mode': True
+    })
+
+
+@login_required
+@user_passes_test(lambda user: user.is_authenticated and user.role == 'admin')
+def create_topic(request):
+    if request.method == 'POST':
+        form = TopicForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('subject_list')
+    else:
+        form = TopicForm()
+
+    return render(request, 'learning/topic_form.html', {
+        'form': form
+    })
+
+
+@login_required
+@user_passes_test(lambda user: user.is_authenticated and user.role == 'admin')
+def subject_list(request):
+    subjects = Subject.objects.prefetch_related('topics').all()
+
+    return render(request, 'learning/subject_list.html', {
+        'subjects': subjects
+    })
+
+
+@login_required
+@user_passes_test(lambda user: user.is_authenticated and user.role == 'admin')
+def delete_subject(request, subject_id):
+    subject = get_object_or_404(Subject, id=subject_id)
+
+    if request.method == 'POST':
+        subject.delete()
+
+    return redirect('subject_list')
+
+
+@login_required
+@user_passes_test(lambda user: user.is_authenticated and user.role == 'admin')
+def edit_topic(request, topic_id):
+    topic = get_object_or_404(Topic, id=topic_id)
+
+    if request.method == 'POST':
+        form = TopicForm(request.POST, instance=topic)
+
+        if form.is_valid():
+            form.save()
+            return redirect('subject_list')
+    else:
+        form = TopicForm(instance=topic)
+
+    return render(request, 'learning/topic_form.html', {
+        'form': form,
+        'edit_mode': True
+    })
+
+
+@login_required
+@user_passes_test(lambda user: user.is_authenticated and user.role == 'admin')
+def delete_topic(request, topic_id):
+    topic = get_object_or_404(Topic, id=topic_id)
+
+    if request.method == 'POST':
+        topic.delete()
+
+    return redirect('subject_list')
+
+
+@login_required
+def learner_subject_list(request):
+    subjects = Subject.objects.prefetch_related('topics').all()
+
+    return render(request, 'learning/learner_subjects.html', {
+        'subjects': subjects
+    })

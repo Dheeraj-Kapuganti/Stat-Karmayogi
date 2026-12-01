@@ -1,5 +1,6 @@
 from django import forms
 from .models import LearningMaterial
+from .models import Subject, Topic
 
 
 class LearningMaterialForm(forms.ModelForm):
@@ -20,3 +21,17 @@ class LearningMaterialForm(forms.ModelForm):
             )
 
         return file
+
+
+class SubjectForm(forms.ModelForm):
+
+    class Meta:
+        model = Subject
+        fields = ['name', 'description']
+
+
+class TopicForm(forms.ModelForm):
+
+    class Meta:
+        model = Topic
+        fields = ['subject', 'name', 'description']
